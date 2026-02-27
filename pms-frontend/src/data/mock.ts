@@ -104,6 +104,47 @@ export const platformCostDetail: PlatformCostRow[] = [
   { id: 17456, platform: '电子礼品后台', project: 'SG-241265', product: '其他业务服务-到店', accumulatedCost: 5159.59, prevMonthAccumulatedCost: 4800.00, statYearMonth: '202601', subject: 'SH', createdAt: '2026-02-10' },
 ]
 
+// 库存月快照表（与库存按月查询的历史快照.png 一致）
+export interface SnapshotRow {
+  id: string
+  project: string
+  product: string
+  openingBalance: number      // 期初金额
+  platformCost: number       // 平台成本金额
+  platformBalance: number    // 平台结余金额
+  purchaseCost: number       // 请购成本
+  offlineIn: number          // 线下转入金额
+  offlineOut: number         // 线下转出金额
+  totalAmount: number        // 总库存金额
+  snapshotMonth: string      // 快照月份 YYYY-MM-01
+}
+export const snapshotData: SnapshotRow[] = [
+  { id: '1', project: 'SG-230489', product: '消费者数字化 营销>会员礼品采购', openingBalance: 595395.14, platformCost: 34458.39, platformBalance: 1010792.81, purchaseCost: 867.74, offlineIn: 0, offlineOut: 5342.56, totalAmount: 1190645.37, snapshotMonth: '2026-02-01' },
+  { id: '2', project: 'SG-231553', product: '消费者数字化 营销>SCD-微信支付', openingBalance: 320156.82, platformCost: 28500, platformBalance: 80000, purchaseCost: 15000, offlineIn: 5000, offlineOut: 2500, totalAmount: 275556.82, snapshotMonth: '2026-02-01' },
+  { id: '3', project: 'SG-232455', product: '消费者数字化 营销>会员礼品采购', openingBalance: 180234.56, platformCost: 45200, platformBalance: 0, purchaseCost: 0, offlineIn: 0, offlineOut: 3200, totalAmount: 142234.56, snapshotMonth: '2026-02-01' },
+]
+
+// 项目库存转移表（与库存转移.png 一致）
+export interface TransferRow {
+  id: number
+  sourceProject: string
+  sourceProduct: string
+  targetProject: string
+  targetProduct: string
+  amount: number
+  transferDate: string
+  description: string
+  subject: string
+  account: string
+  creator: string
+  importTime: string
+}
+export const transferRecords: TransferRow[] = [
+  { id: 1, sourceProject: 'SG-242159', sourceProduct: '美国小旺银联', targetProject: 'SG-242159', targetProduct: '美国小旺银联', amount: -10418.01, transferDate: '2026-01-21', description: 'SG-242159宝 美国小旺银联 活动请款单 RF-25007468', subject: '', account: '', creator: '黄云春', importTime: '2026-01-21' },
+  { id: 2, sourceProject: 'SG-242159', sourceProduct: '美国小旺银联', targetProject: 'SG-242159', targetProduct: '美国小旺银联', amount: 10418.01, transferDate: '2026-01-21', description: 'SG-242159宝 美国小旺银联 活动请款单 RF-25007468', subject: '', account: '', creator: '黄云春', importTime: '2026-01-21' },
+  { id: 3, sourceProject: 'SG-250693', sourceProduct: '美团RTB广告', targetProject: 'SG-250693', targetProduct: '美团RTB广告', amount: 15094.34, transferDate: '2026-01-20', description: '支付大粮美团 25年12月RTB 隔性营销广告 SG-250693', subject: '', account: '', creator: '黄云春', importTime: '2026-01-20' },
+]
+
 // 库存明细（时间用近期 2026-01）
 export const inventoryDetail = (_projectId: string) => [
   { id: '1', date: '2026-01-05', type: '平台成本', platform: '支付宝优惠券', amount: 15000, balance: 135000 },

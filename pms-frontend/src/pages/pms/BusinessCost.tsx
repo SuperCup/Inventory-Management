@@ -51,7 +51,6 @@ export default function BusinessCost() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <h2 style={{ margin: 0 }}>业务成本</h2>
         <div>
-          <Button type="primary" onClick={() => console.log('到家截止时间配置')} style={{ marginRight: 8 }}>到家截止时间配置</Button>
           <Button icon={<DownloadOutlined />} onClick={() => console.log('Export')} style={{ marginRight: 8 }}>导出</Button>
           <Button icon={<ReloadOutlined />} onClick={() => { setPlatformFilter(''); setProjectFilter(''); setProductFilter(''); setLatestOnly(false) }}>刷新</Button>
         </div>
