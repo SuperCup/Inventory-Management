@@ -1,0 +1,12 @@
+flowchart LR
+    A[优惠券平台\n运营/项目操作] --> B[埋点上报\ntrace_id + event + payload]
+    B --> C[埋点中心/消息队列]
+    C --> D[PMS 库存服务消费]
+    D --> E{上周期是否已有成本?}
+    E -- 否 --> F[按新归属入当期]
+    E -- 是 --> G[生成调整单\n写入 source_trace_id]
+    G --> H[调整单表 / 变更过程表]
+    H --> I[前端-追溯链路]
+    I --> J[请求 trace 详情]
+    J --> K[优惠券平台 trace API]
+    K --> L[展示: 操作人/时间/前后值]
