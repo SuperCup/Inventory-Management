@@ -1,4 +1,4 @@
-import { Table, Form, Select, DatePicker, Card, Row, Col, Button, Alert } from 'antd'
+import { Table, Form, Select, DatePicker, Card, Row, Col, Button, Alert, Tooltip } from 'antd'
 import { DownloadOutlined, ReloadOutlined } from '@ant-design/icons'
 import { dynamicInventory, type InventoryRow, customerOptions, productOptions, PROJECT_FILTER_OPTIONS } from '../../data/mock'
 import { fmtAmount } from '../../utils/format'
@@ -53,7 +53,18 @@ export default function DynamicInventory() {
       <h2 style={{ marginBottom: 16 }}>动态库存</h2>
       <Card size="small" style={{ marginBottom: 16 }}>
         <Row gutter={[16, 12]} align="middle">
-          <Col><Form.Item label="截止历史某一日" style={{ marginBottom: 0 }}><DatePicker value={cutoffDate} onChange={(d) => d && setCutoffDate(d)} allowClear={false} /></Form.Item></Col>
+          <Col>
+            <Form.Item
+              label={
+                <Tooltip title="截止历史某一日">
+                  <span style={{ cursor: 'help' }}>日期</span>
+                </Tooltip>
+              }
+              style={{ marginBottom: 0 }}
+            >
+              <DatePicker value={cutoffDate} onChange={(d) => d && setCutoffDate(d)} allowClear={false} />
+            </Form.Item>
+          </Col>
           <Col><Form.Item label="客户" style={{ marginBottom: 0 }}><Select style={{ width: 140 }} allowClear placeholder="全部" options={customerOptions} value={filters.customer} onChange={(v) => setFilters((f) => ({ ...f, customer: v ?? undefined }))} /></Form.Item></Col>
           <Col><Form.Item label="项目" style={{ marginBottom: 0 }}><Select style={{ width: 130 }} allowClear placeholder="全部" options={PROJECT_FILTER_OPTIONS} value={filters.project} onChange={(v) => setFilters((f) => ({ ...f, project: v ?? undefined }))} /></Form.Item></Col>
           <Col><Form.Item label="产品" style={{ marginBottom: 0 }}><Select style={{ width: 120 }} allowClear placeholder="全部" options={productOptions} value={filters.product} onChange={(v) => setFilters((f) => ({ ...f, product: v ?? undefined }))} /></Form.Item></Col>

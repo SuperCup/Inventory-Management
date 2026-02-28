@@ -104,6 +104,27 @@ export const platformCostDetail: PlatformCostRow[] = [
   { id: 17456, platform: '电子礼品后台', project: 'SG-241265', product: '其他业务服务-到店', accumulatedCost: 5159.59, prevMonthAccumulatedCost: 4800.00, statYearMonth: '202601', subject: 'SH', createdAt: '2026-02-10' },
 ]
 
+// 每月的非项目成本（自营项目无项目编号，项目号为描述性文字，与平台成本明细表结构相同）
+export interface NonProjectCostRow {
+  id: number
+  platform: string
+  project: string   // 项目号，自营项目为汉字描述
+  product: string
+  accumulatedCost: number
+  prevMonthAccumulatedCost: number
+  statYearMonth: string
+  subject: string
+  createdAt: string
+}
+export const nonProjectCostDetail: NonProjectCostRow[] = [
+  { id: 20001, platform: '微信支付管理', project: '松鼠便利店活动', product: '小票营销', accumulatedCost: 490.00, prevMonthAccumulatedCost: 0, statYearMonth: '202601', subject: '上海智士', createdAt: '2026-02-05' },
+  { id: 20002, platform: '微信支付管理', project: '蒙牛特殊申请', product: '小票营销', accumulatedCost: 160.00, prevMonthAccumulatedCost: 0, statYearMonth: '202601', subject: '上海智士', createdAt: '2026-02-06' },
+  { id: 20003, platform: '微信支付管理', project: '礼品平台', product: '小票营销', accumulatedCost: 593.11, prevMonthAccumulatedCost: 500.00, statYearMonth: '202601', subject: '上海智士', createdAt: '2026-02-07' },
+  { id: 20004, platform: '微信支付管理', project: '产品体验区', product: '小票营销', accumulatedCost: 585.00, prevMonthAccumulatedCost: 400.00, statYearMonth: '202601', subject: 'SH', createdAt: '2026-02-08' },
+  { id: 20005, platform: '微信支付管理', project: '仓店红包工具', product: '小票营销', accumulatedCost: 905.29, prevMonthAccumulatedCost: 700.00, statYearMonth: '202602', subject: 'SH', createdAt: '2026-03-05' },
+  { id: 20006, platform: '微信支付管理', project: '产品测试活动', product: '小票营销', accumulatedCost: 255.00, prevMonthAccumulatedCost: 0, statYearMonth: '202602', subject: '上海智士', createdAt: '2026-03-10' },
+]
+
 // 库存月快照表（与库存按月查询的历史快照.png 一致）
 export interface SnapshotRow {
   id: string
